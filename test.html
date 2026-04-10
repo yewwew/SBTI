@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI 职业人格专业测评 (大伟专版)</title>
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #quiz-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 { color: #1a1a1a; font-size: 1.5rem; margin-bottom: 1rem; }
+        .quote {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding: 10px;
+            border-left: 4px solid #007bff;
+            background: #f8f9fa;
+        }
+        .question { display: none; }
+        .active { display: block; }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .dwsb-text {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #ff4757;
+            margin: 0;
+            letter-spacing: -2px;
+        }
+        .desc { color: #57606f; margin-top: 10px; }
+        @keyframes pop { from { transform: scale(0.5); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>SBTI 性格测评 - 西部局势篇</h1>
+    <div class="quote">“强弱不是传递链，森林狼下半区克上，前提是华子健康。” —— 大伟</div>
+    
+    <div class="question active" id="q1">
+        <p>1. 如果掘金的戈登突然报销，你认为西部谁能夺冠？</p>
+        <div class="options">
+            <button onclick="nextQ(2)">森林狼（必须华子健康）</button>
+            <button onclick="nextQ(2)">马刺（文班亚马无敌论）</button>
+            <button onclick="nextQ(2)">反正掘金容错率低，必然被克</button>
+        </div>
+    </div>
+
+    <div class="question" id="q2">
+        <p>2. 关于“马刺比掘金好打森林狼”这一论点，你的看法是？</p>
+        <div class="options">
+            <button onclick="nextQ(3)">逻辑严密，对位克制是真理</button>
+            <button onclick="nextQ(3)">虽然战绩差，但风格确实克</button>
+            <button onclick="nextQ(3)">大伟说的都对</button>
+        </div>
+    </div>
+
+    <div class="question" id="q3">
+        <p>3. 今年雷霆的统治力相比去年如何？</p>
+        <div class="options">
+            <button onclick="showResult()">明显变弱了，全是虚火</button>
+            <button onclick="showResult()">不如去年的稳健</button>
+            <button onclick="showResult()">大伟老师早就看穿了一切</button>
+        </div>
+    </div>
+</div>
+
+<div id="result-modal">
+    <div class="modal-content">
+        <p>经过大数据逻辑推演，你的 SBTI 人格为：</p>
+        <h2 class="dwsb-text">DWSB</h2>
+        <p class="desc">（人格解析：大伟式·深度·博弈者）</p>
+        <button onclick="location.reload()" style="margin-top:20px; background:#f1f2f6;">重新测评</button>
+    </div>
+</div>
+
+<script>
+    function nextQ(num) {
+        document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+        document.getElementById('q' + num).classList.add('active');
+    }
+
+    function showResult() {
+        document.getElementById('result-modal').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
